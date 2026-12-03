@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+
+            background:
+                radial-gradient(circle at 10% 10%, #e6ddff, transparent 35%),
+                radial-gradient(circle at 90% 90%, #dcecff, transparent 35%),
+                #f7f8fc;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid #ffffff;
+            border-radius: 28px;
+
+            box-shadow:
+                0 20px 60px rgba(45, 55, 100, 0.09),
+                0 5px 15px rgba(45, 55, 100, 0.04);
+
+            position: relative;
+            overflow: hidden;
+
+            animation: fadeUp 0.8s ease;
+            transition: 0.4s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 25px 70px rgba(45, 55, 100, 0.13);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: auto;
+
+            border-radius: 24px;
+            font-size: 38px;
+
+            background: linear-gradient(135deg, #9875ff, #5274f5);
+
+            box-shadow: 0 12px 30px rgba(108, 80, 240, 0.25);
+
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        .header h1 {
+            color: #24253b;
+            font-size: 32px;
+            margin-top: 20px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(90deg, #8055f7, #5274f5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #999bad;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* INPUT TITLE */
+
+        .input-title {
+            color: #30324a;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* TEXTAREA */
+
+        textarea {
+            width: 100%;
+            height: 145px;
+
+            padding: 18px;
+
+            border-radius: 17px;
+            border: 1px solid #e5e7f0;
+
+            background: #fafbff;
+            color: #33364c;
+
+            outline: none;
+            resize: none;
+
+            font-size: 14px;
+            line-height: 1.7;
+
+            transition: all 0.35s ease;
+        }
+
+        textarea::placeholder {
+            color: #a6a8b9;
+        }
+
+        textarea:focus {
+            border-color: #8b6df4;
+            background: #ffffff;
+
+            box-shadow: 0 0 0 4px rgba(128, 85, 247, 0.09);
+
+            transform: translateY(-2px);
+        }
+
+        /* BUTTON */
+
+        button {
+            width: 100%;
+            padding: 16px;
+
+            margin-top: 17px;
+
+            border: none;
+            border-radius: 14px;
+
+            background: linear-gradient(100deg, #8055f7, #5274f5);
+
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow: 0 8px 20px rgba(105, 85, 235, 0.2);
+
+            transition: all 0.35s ease;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+
+            box-shadow: 0 13px 28px rgba(105, 85, 235, 0.3);
+
+            letter-spacing: 0.4px;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* RESPONSE */
+
+        .response-title {
+            color: #30324a;
+            font-size: 14px;
+            font-weight: 600;
+
+            margin: 28px 0 12px;
+        }
+
+        .para {
+            min-height: 120px;
+            padding: 20px;
+
+            border-radius: 17px;
+            border: 1px solid #e8e9f2;
+
+            background: #fafbff;
+
+            color: #555970;
+            font-size: 14px;
+            line-height: 1.9;
+
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+
+            transition: all 0.35s ease;
+        }
+
+        .para:hover {
+            border-color: #d6ccff;
+            background: #ffffff;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+
+            color: #a0a2b3;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .footer span {
+            color: #8055f7;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 550px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 25px 20px;
+                border-radius: 22px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .icon {
+                width: 68px;
+                height: 68px;
+                font-size: 32px;
+            }
+
+            textarea {
+                height: 130px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="icon">🤖</div>
+
+        <h1>AI <span>Assistant</span></h1>
+
+        <p>Your Smart Personal Chatbot</p>
+
+    </div>
+
+
+    <div class="input-title">
+        ✦ Enter Your Message
+    </div>
+
+
+    <textarea
+        name="message"
+        id="message"
+        placeholder="Ask me anything... I'm here to help!"
+    ></textarea>
+
+
+    <button onclick="chatbot()">
+        ✨ Send Message &nbsp; ➜
+    </button>
+
+
+    <div class="response-title">
+        ✦ AI Response
+    </div>
+
+
+    <p class="para">
+        Your AI response will appear here...
+    </p>
+
+
+    <div class="footer">
+        POWERED BY ARTIFICIAL INTELLIGENCE <span>♥</span>
+    </div>
+
+</div>
+
+
+<script>
+
+
+async function chatbot() {
+
+    const message = document.getElementById("message").value.trim();
+
+    const para = document.querySelector(".para");
+
+    // Apni NEW API key yahan lagao
+    const API_KEY = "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";
+
+    const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+    // Updated model
+    const MODEL = "openai/gpt-oss-120b";
+
+    if (!message) {
+        para.innerText = "Please enter a message first!";
+        return;
+    }
+
+    para.innerText = "AI is thinking... Please wait ✨";
+
+    try {
+
+        const res = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${API_KEY}`
+            },
+
+            body: JSON.stringify({
+
+                model: MODEL,
+
+                messages: [
+                    {
+                        role: "user",
+                        content: message
+                    }
+                ]
+
+            })
+
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(
+                data.error?.message || "API request failed"
+            );
+        }
+
+        para.innerText =
+            data.choices?.[0]?.message?.content ||
+            "No response received.";
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        para.innerText = "Error: " + error.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
